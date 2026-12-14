@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111318">
+<title>ROI Reading</title>
+<style>
+:root{color-scheme:light;--ink:#111318;--paper:#fff;--blue:#193b66;--gray:#68717d;--line:#dce1e7;--mist:#f5f6f8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--blue);outline-offset:6px}a:hover{color:var(--blue)}.masthead{border-bottom:1px solid var(--line);border-top:5px solid var(--blue);background:var(--paper)}.bar{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:24px 48px;gap:24px}.brand{display:inline-flex;align-items:center;gap:13px;font:500 24px/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.7px}.seal{width:26px;height:26px;flex-shrink:0;color:var(--blue)}.nav{font-size:13px;font-weight:500;letter-spacing:.015em;color:var(--gray);text-align:right}.nav[aria-current=page]{color:var(--blue)}.shell{max-width:1120px;margin:auto;padding:0 48px;min-height:calc(100svh - 92px);display:flex;flex-direction:column}.hero{padding:104px 0 74px;border-bottom:1px solid var(--line);position:relative}.hero:before{content:"";display:block;width:40px;height:2px;background:var(--blue);margin-bottom:28px}.hero h1{font:400 clamp(48px,8vw,100px)/1.02 Georgia,"Times New Roman",serif;letter-spacing:-.045em;margin:0;max-width:860px}.hero.collection h1{font-size:clamp(44px,6.8vw,78px);max-width:750px}.index{padding:0 0 85px}.entry{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:31px 0;border-bottom:1px solid var(--line);font:400 clamp(24px,3.8vw,38px)/1.24 Georgia,"Times New Roman",serif;letter-spacing:-.025em;transition:color .16s}.entry svg{width:22px;height:22px;flex:0 0 22px;color:var(--blue);transition:transform .16s}.entry:hover svg{transform:translateX(4px)}.resources{list-style:none;padding:0;margin:0}.resource{border-bottom:1px solid var(--line);padding:24px 0}.resource a{display:block;color:var(--blue);font:400 25px/1.3 Georgia,serif}.resource p{color:var(--gray);margin:7px 0 0;font-size:14px}.base{margin-top:auto;border-top:1px solid var(--line);height:34px}.base:before{content:"";display:block;width:40px;height:2px;background:var(--blue)}[hidden]{display:none!important}@media(max-width:600px){.bar{padding:20px 24px;gap:16px}.brand{font-size:21px;gap:9px}.seal{width:22px;height:22px}.nav{font-size:12px;max-width:130px;line-height:1.35}.shell{padding:0 24px;min-height:calc(100svh - 78px)}.hero{padding:78px 0 48px}.hero:before{margin-bottom:23px}.entry{padding:25px 0;gap:15px}.index{padding-bottom:60px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="bar"><a class="brand" href="#" aria-label="ROI Reading"><svg class="seal" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="3" width="26" height="26" stroke="currentColor"/><path d="M9 23V9h8a4.5 4.5 0 010 9H9m8 0 6 5" stroke="currentColor" stroke-width="1.5"/><path d="M23 9v8" stroke="currentColor" stroke-width="1.5"/></svg><span>ROI Reading</span></a><nav><a class="nav" id="collection-nav" href="#self-improvement">Self Improvement</a></nav></div></header>
+<main class="shell">
+<div id="home"><div class="hero"><h1>ROI Reading</h1></div><div class="index"><a class="entry" href="#self-improvement"><span>Self Improvement Reading List</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+<section id="collection" hidden><div class="hero collection"><h1>Self Improvement Reading List</h1></div><ul id="resources" class="resources"></ul></section>
+<div class="base" aria-hidden="true"></div>
+</main>
+<script>
+// Only manually approved entries belong in this collection.
+// Entry format: {title, author, url}. No candidate resources are published.
+const resources = [];
+const list=document.getElementById('resources');
+for(const resource of resources){
+  let url;try{url=new URL(resource.url)}catch{continue}
+  if(!['https:','http:'].includes(url.protocol))continue;
+  const item=document.createElement('li');item.className='resource';
+  const link=document.createElement('a');link.href=url.href;link.textContent=resource.title;item.append(link);
+  if(resource.author){const author=document.createElement('p');author.textContent=resource.author;item.append(author)}
+  list.append(item);
+}
+function route(){
+  const show=location.hash==='#self-improvement';
+  document.getElementById('home').hidden=show;
+  document.getElementById('collection').hidden=!show;
+  const nav=document.getElementById('collection-nav');
+  if(show)nav.setAttribute('aria-current','page');else nav.removeAttribute('aria-current');
+  document.title=show?'Self Improvement Reading List | ROI Reading':'ROI Reading';
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
